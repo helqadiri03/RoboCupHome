@@ -1,103 +1,122 @@
-Pourquoi GAIA ? Une explication détaillée
-GAIA (General Architecture for Intelligent Agents) est une méthodologie de conception orientée agent qui fournit un cadre structuré pour modéliser, concevoir et implémenter des systèmes multi-agents (SMA). Voici une analyse détaillée expliquant pourquoi GAIA a été choisie dans ce projet, son rôle et les avantages qu'elle apporte.
+# RoboCup Home Simulation with GAIA
 
-1. Qu'est-ce que GAIA ?
-GAIA est une méthodologie spécifiquement conçue pour la conception et le développement de systèmes multi-agents. Elle se concentre sur trois aspects principaux :
+A multi-agent system simulation for RoboCup Home competition, implemented using the GAIA methodology, JADE framework, and JavaFX for the user interface.
 
-Modélisation des rôles : Chaque agent est associé à un ou plusieurs rôles, qui définissent ses responsabilités, ses compétences et ses interactions avec d'autres agents.
-Protocoles d'interaction : Les interactions entre agents sont formalisées sous forme de protocoles, garantissant une communication claire et cohérente.
-Architecture organisationnelle : GAIA propose une structure organisationnelle hiérarchique ou distribuée pour organiser les agents en fonction de leurs rôles et responsabilités.
-Cette méthodologie est particulièrement adaptée aux systèmes complexes où plusieurs entités autonomes doivent collaborer pour atteindre un objectif commun.
+## Overview
 
-2. Pourquoi choisir GAIA dans ce projet ?
-Le choix de GAIA repose sur plusieurs raisons liées à la nature du projet et aux caractéristiques de cette méthodologie :
+This project simulates a home environment where multiple intelligent agents collaborate to perform tasks. The system uses the GAIA (General Architecture for Intelligent Agents) methodology to design and organize the agents, their roles, and interactions.
 
-a. Complexité du système multi-agents
-Le projet implique plusieurs agents (ControllerAgent, RobotAgent, EnvironmentAgent, UIAgent, etc.) ayant des responsabilités distinctes mais interdépendantes.
-GAIA permet de gérer cette complexité en :
-      Définissant clairement les rôles de chaque agent.
-      Formalisant les interactions entre agents via des protocoles explicites.
-      Structurant l'organisation globale du système pour éviter toute confusion.
-      
-b. Coordination centralisée
-    Dans ce projet, le ControllerAgent joue un rôle central en coordonnant les actions des autres agents.
-    GAIA est idéal pour ce type de système car il met l'accent sur la coordination et l'organisation des agents. Il permet de modéliser le ControllerAgent comme un coordinateur central tout en attribuant des rôles spécifiques aux autres agents.
-    
-c. Séparation des préoccupations
-GAIA encourage une séparation claire des responsabilités entre les agents grâce à la définition des rôles. Par exemple :
-    RobotRole : Exécution des tâches physiques.
-    EnvironmentRole : Gestion de l'état de l'environnement.
-    ControllerRole : Coordination centrale.
-Cette séparation facilite la conception, la maintenance et l'évolutivité du système.
+## Features
 
-d. Communication et protocoles standardisés
-  Les interactions entre agents (par exemple, TaskAssignment , EnvironmentUpdate , StatusReport ) sont essentielles au bon fonctionnement du système.
-  GAIA impose une définition formelle des protocoles d'interaction, ce qui garantit une communication fluide et sans ambiguïté entre les agents.
-  
-e. Adaptabilité et réutilisabilité
-  GAIA est une méthodologie flexible qui peut être adaptée à différents types de systèmes multi-agents.
-  Les modèles créés avec GAIA sont souvent réutilisables pour d'autres projets similaires, ce qui réduit les coûts et le temps de développement futurs.
-  
-3. Rôle de GAIA dans ce projet
-Dans le contexte de ce projet, GAIA joue plusieurs rôles clés :
+- **Multi-Agent Architecture**: Implements various agents including Controller, Robot, Environment, and UI agents
+- **GAIA Methodology**: Follows GAIA principles for agent organization and interaction protocols
+- **Real-time Simulation**: JavaFX-based graphical interface for monitoring and interacting with the simulation
+- **Task Coordination**: Centralized control with distributed execution
+- **Modular Design**: Clean separation of concerns with roles and protocols
 
-a. Modélisation des agents et des rôles
-GAIA aide à identifier les agents nécessaires et à définir leurs rôles :
-    ControllerAgent : Responsable de la coordination centrale.
-    RobotAgent : En charge de l'exécution des tâches physiques.
-    EnvironmentAgent : Gère l'état de l'environnement.
-    UIAgent : Fournit une interface utilisateur pour interagir avec le système.
-Chaque agent est clairement défini avec ses responsabilités, ses compétences et ses interactions.
+## Architecture
 
-b. Formalisation des interactions
-GAIA permet de formaliser les protocoles d'interaction entre les agents :
-    TaskAssignment : Le ControllerAgent assigne des tâches au RobotAgent.
-    EnvironmentUpdate : Le ControllerAgent met à jour l'état de l'environnement via l'EnvironmentAgent.
-    StatusReport : Les agents subordonnés envoient des rapports d'état au ControllerAgent.
-Ces protocoles garantissent que les agents communiquent de manière cohérente et fiable.
+### Agents
+- **ControllerAgent**: Central coordinator that manages task assignment and system oversight
+- **RobotAgent**: Executes physical tasks in the home environment
+- **EnvironmentAgent**: Monitors and reports on the state of the home environment
+- **UIAgent**: Handles user interface interactions and displays
 
-c. Organisation hiérarchique
-GAIA propose une structure organisationnelle hiérarchique qui correspond bien à ce projet :
-    Le ControllerAgent est au sommet de la hiérarchie, orchestrant les actions des autres agents.
-    Les autres agents (RobotAgent, EnvironmentAgent, etc.) sont positionnés en tant qu'exécutants ou gestionnaires spécialisés.
-    
-d. Validation et documentation
-    GAIA fournit des outils pour valider la conception du système et documenter les décisions prises lors de la phase de modélisation.
-    Cela facilite la compréhension et la maintenance du système par les développeurs et les parties prenantes.
-    
-4. Avantages de GAIA pour ce projet
-Voici les principaux avantages de l'utilisation de GAIA dans ce projet :
+### Roles
+- **ControllerRole**: Defines the responsibilities of the controller agent
+- **RobotRole**: Specifies robot agent capabilities and behaviors
+- **EnvironmentRole**: Manages environment monitoring tasks
 
-a. Clarté et simplicité
-GAIA simplifie la conception en divisant le système en composants (agents) et en définissant clairement leurs rôles et interactions.
+### Interaction Protocols
+- **TaskAssignment**: Protocol for assigning tasks from controller to robots
+- **EnvironmentUpdate**: Protocol for updating environment state
+- **StatusReport**: Protocol for agents to report their status to the controller
 
-b. Fiabilité
-Les protocoles d'interaction formels réduisent les risques de malentendus ou d'erreurs dans les communications entre agents.
+## Technologies Used
 
-c. Évolutivité
-Grâce à sa modularité, GAIA permet d'ajouter facilement de nouveaux agents ou de modifier les rôles existants sans perturber l'ensemble du système.
+- **JADE (Java Agent DEvelopment Framework)**: For implementing the multi-agent system
+- **JavaFX**: For the graphical user interface
+- **Maven**: For project build and dependency management
+- **GAIA Methodology**: For agent system design and organization
 
-d. Collaboration
-GAIA facilite la collaboration entre les équipes de développement en fournissant un langage commun pour décrire les agents, les rôles et les interactions.
+## Prerequisites
 
-5. Conclusion
-GAIA est un choix judicieux pour ce projet car elle répond parfaitement aux besoins d'un système multi-agents complexe nécessitant une coordination centralisée, une communication fiable et une organisation claire. En utilisant GAIA, le projet bénéficie d'une méthodologie éprouvée qui garantit une conception robuste, une mise en œuvre efficace et une évolutivité future.
+- Java 8 or higher
+- Maven 3.x
 
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Installation
 
-Pourquoi JADE et JavaFX ? Une explication détaillée
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/helqadiri03/RoboCupHome.git
+   cd RoboCupHome
+   ```
 
-Dans le cadre de ce projet, JADE (Java Agent DEvelopment Framework) et JavaFX sont deux technologies complémentaires qui jouent des rôles essentiels. Voici une analyse détaillée expliquant pourquoi ces technologies ont été choisies, leur rôle dans le projet et les avantages qu'elles apportent.
+2. Build the project:
+   ```bash
+   mvn clean compile
+   ```
 
-1. Pourquoi JADE ?
-Qu'est-ce que JADE ?
-JADE est un framework open-source conçu pour le développement de systèmes multi-agents (SMA). Il repose sur la plateforme FIPA (Foundation for Intelligent Physical Agents), qui définit des standards pour les interactions entre agents intelligents. JADE fournit une infrastructure robuste pour créer, gérer et faire interagir des agents autonomes dans un environnement distribué.
+## Usage
 
-profile
-Qwen2.5-Max
-3:38 pm
-Pourquoi JADE et JavaFX ? Une explication détaillée
-Dans le cadre de ce projet, JADE (Java Agent DEvelopment Framework) et JavaFX sont deux technologies complémentaires qui jouent des rôles essentiels. Voici une analyse détaillée expliquant pourquoi ces technologies ont été choisies, leur rôle dans le projet et les avantages qu'elles apportent.
+Run the application:
+```bash
+mvn exec:java -Dexec.mainClass="robocuphome.gaia.MainContainerGAIA"
+```
+
+Or package and run:
+```bash
+mvn package
+java -jar target/robocuphome-simulation-1.0-SNAPSHOT.jar
+```
+
+The JavaFX application will start, displaying the home environment simulation with agent interactions.
+
+## Project Structure
+
+```
+src/main/java/robocuphome/gaia/
+├── MainContainerGAIA.java          # Main application entry point
+├── agents/
+│   ├── ControllerAgent.java
+│   ├── EnvironmentAgent.java
+│   └── RobotAgent.java
+├── architecture/
+│   └── OrganizationalStructure.java
+├── interactions/
+│   └── InteractionProtocols.java
+├── roles/
+│   ├── ControllerRole.java
+│   ├── EnvironmentRole.java
+│   └── RobotRole.java
+└── ui/
+    ├── AgentInteractionPanel.java
+    ├── HomeEnvironmentPanel.java
+    └── UIAgent.java
+```
+
+## Configuration
+
+- JADE platform configuration is defined in `APDescription.txt`
+- MTP (Message Transport Protocol) settings in `MTPs-RoboCupHome-GAIA-Main.txt`
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- RoboCup Federation for the Home competition framework
+- JADE community for the agent development framework
+- GAIA methodology developers for the agent design approach
 
 1. Pourquoi JADE ?
 Qu'est-ce que JADE ?
